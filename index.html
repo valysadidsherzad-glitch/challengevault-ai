@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChallengeVault AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f4f6fc;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#101a2c;border-bottom:1px solid #26334b}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:#d9ad55}
+.sub{font-size:11px;color:#8492aa;margin-top:6px}
+.status{margin:16px;padding:13px;border:1px solid #34415a;border-radius:12px;color:#e6c16c;font-size:12px;background:#111b2c}
+main{padding:0 16px 90px}
+h2{font-size:19px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#121d30;border:1px solid #263650;border-radius:14px;padding:16px}
+.card h3{font-size:14px;margin:0 0 9px}
+.card p{font-size:11px;color:#99a8bf;line-height:1.5;margin:0}
+.number{font-size:25px;color:#e3bd70;font-weight:bold}
+.tag{display:inline-block;margin-top:12px;padding:5px 8px;border-radius:6px;background:#352c1d;color:#e7c77e;font-size:10px}
+.section{display:none}
+.section.active{display:block}
+button{border:0;border-radius:9px;padding:11px 14px;background:#d4a94f;color:#111827;font-weight:bold;cursor:pointer}
+button.secondary{background:#25334b;color:#fff}
+button.reject{background:#572b35;color:#fff}
+.task{background:#121d30;border:1px solid #263650;padding:14px;border-radius:12px;margin-bottom:10px}
+.task p{font-size:12px;color:#9eacc1}
+.task button{margin:5px 4px 0 0;font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101a2c;border-top:1px solid #293650;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
+nav button{background:transparent;color:#a9b5c9;font-size:10px;padding:8px 5px}
+nav button.active{color:#e7bd68}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #33425d;background:#0b1423;color:white;margin:10px 0}
+.notice{font-size:12px;color:#9eacc1;line-height:1.6}
+footer{text-align:center;color:#687890;font-size:10px;padding:25px}
+@media(min-width:700px){main{max-width:850px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CHALLENGE<span>VAULT</span> AI</div>
+<div class="sub">PRIVATE AI COMMAND CENTER</div>
+</header>
+
+<div class="status">
+PROTOTYPE MODE — AI agents are not connected yet.
+</div>
+
+<main>
+<section id="home" class="section active">
+<h2>Command Dashboard</h2>
+<p class="notice">Welcome to your AI production command center.</p>
+<div class="grid">
+<div class="card"><div class="number">04</div><p>Planned AI Agents</p></div>
+<div class="card"><div class="number">00</div><p>Connected Agents</p></div>
+<div class="card"><div class="number">00</div><p>Active Tasks</p></div>
+<div class="card"><div class="number">00</div><p>Published Videos</p></div>
+</div>
+
+<h2>Agent Team</h2>
+<div class="grid">
+<div class="card"><h3>Lead Manager</h3><p>Coordinates the entire team and manages approvals.</p><span class="tag">Not connected</span></div>
+<div class="card"><h3>Research Agent</h3><p>Finds video ideas, trends and useful information.</p><span class="tag">Not connected</span></div>
+<div class="card"><h3>Content Agent</h3><p>Develops scripts, titles and content concepts.</p><span class="tag">Not connected</span></div>
+<div class="card"><h3>Video Editor</h3><p>Plans editing, captions and video production.</p><span class="tag">Not connected</span></div>
+</div>
+
+<h2>System Overview</h2>
+<div class="card">
+<h3>Production Pipeline</h3>
+<p>Research → Script → Editing → Review → Publishing</p>
+<span class="tag">Awaiting setup</span>
+</div>
+</section>
+
+<section id="agents" class="section">
+<h2>Manage AI Agents</h2>
+<div class="card">
+<h3>Lead Manager Agent</h3>
+<p>Central coordinator. Controls task assignments and approval workflow.</p>
+<span class="tag">Not connected</span>
+</div><br>
+<div class="card">
+<h3>Research Agent</h3>
+<p>Researches creators, challenges, trends and video topics.</p>
+<span class="tag">Not connected</span>
+</div><br>
+<div class="card">
+<h3>Content Agent</h3>
+<p>Creates original scripts, narration and video concepts.</p>
+<span class="tag">Not connected</span>
+</div><br>
+<div class="card">
+<h3>Video Editor Agent</h3>
+<p>Plans editing and prepares production instructions.</p>
+<span class="tag">Not connected</span>
+</div>
+</section>
+
+<section id="tasks" class="section">
+<h2>Task & Approval Center</h2>
+<p class="notice">Review proposed tasks here. No automatic publishing is enabled.</p>
+<div id="taskList">
+<div class="task">
+<strong>Example task — Demo only</strong>
+<p>Prepare a research brief for a new challenge video.</p>
+<button onclick="approve(this)">Approve</button>
+<button class="reject" onclick="reject(this)">Reject</button>
+</div>
+</div>
+</section>
+
+<section id="pipeline" class="section">
+<h2>Video Production</h2>
+<div class="card"><h3>01 — Research</h3><p>Discover ideas and gather information.</p></div><br>
+<div class="card"><h3>02 — Script</h3><p>Prepare narration and video structure.</p></div><br>
+<div class="card"><h3>03 — Editing</h3><p>Video assembly, captions and sound effects.</p></div><br>
+<div class="card"><h3>04 — Review</h3><p>Human review and final approval.</p></div><br>
+<div class="card"><h3>05 — Publishing</h3><p>Publishing only after authorization.</p></div>
+</section>
+
+<section id="calendar" class="section">
+<h2>Publishing Calendar</h2>
+<div class="card">
+<h3>Content Schedule</h3>
+<p>No publishing dates scheduled yet.</p>
+<span class="tag">Awaiting setup</span>
+</div>
+</section>
+
+<section id="settings" class="section">
+<h2>Settings & Security</h2>
+<div class="card">
+<h3>Project Mode</h3>
+<p>Prototype — no live AI connections.</p>
+</div><br>
+<div class="card">
+<h3>Publishing Permission</h3>
+<p>Manual approval required. Automatic publishing disabled.</p>
+</div><br>
+<div class="card">
+<h3>API Security</h3>
+<p>API keys must be stored securely on the server, never in this HTML file.</p>
+</div>
+</section>
+
+<section id="chat" class="section">
+<h2>Command Chat</h2>
+<div class="card">
+<p>This is a visual prototype. The AI chat will work after connecting the AI backend.</p>
+<input id="message" placeholder="Write a command...">
+<button onclick="sendMessage()">Submit</button>
+<p id="reply" class="notice"></p>
+</div>
+</section>
+<footer>CHALLENGEVAULT AI · PRIVATE WORKSPACE</footer>
+</main>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('agents',this)">Agents</button>
+<button onclick="show('tasks',this)">Tasks</button>
+<button onclick="show('pipeline',this)">Pipeline</button>
+<button onclick="show('calendar',this)">Calendar</button>
+<button onclick="show('chat',this)">Chat</button>
+<button onclick="show('settings',this)">Settings</button>
+</nav>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function approve(btn){
+btn.parentElement.innerHTML='<strong>Demo task</strong><p>Marked approved locally. No agent was activated.</p>';
+}
+function reject(btn){
+btn.parentElement.innerHTML='<strong>Demo task</strong><p>Rejected locally.</p>';
+}
+function sendMessage(){
+const msg=document.getElementById('message').value;
+if(!msg.trim())return;
+document.getElementById('reply').textContent='Prototype only: AI connection has not been configured yet.';
+}
+</script>
+</body>
+</html>
